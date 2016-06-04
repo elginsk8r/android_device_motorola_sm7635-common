@@ -108,7 +108,6 @@ PRODUCT_PACKAGES += \
     gnss@2.0-edgnss-daemon.policy \
     gnss@2.0-qsap-location.policy \
     gnss@2.0-xtra-daemon.policy \
-    gnss@2.0-xtwifi-client.policy \
     libbatching \
     libgeofencing \
     libgnss \
@@ -120,8 +119,7 @@ PRODUCT_PACKAGES += \
     gps.conf \
     izat.conf \
     lowi.conf \
-    sap.conf \
-    xtwifi.conf
+    sap.conf
 
 # Health
 PRODUCT_PACKAGES += \
