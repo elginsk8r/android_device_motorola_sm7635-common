@@ -74,6 +74,7 @@ BOARD_KERNEL_CMDLINE += \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
+    androidboot.hypervisor.protected_vm.supported=true \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3
 BOARD_KERNEL_IMAGE_NAME := Image
