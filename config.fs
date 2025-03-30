@@ -265,17 +265,11 @@ user:  AID_GPS
 group: AID_GPS
 caps: SETUID SETGID
 
-[vendor/bin/lowi-server]
-mode: 0755
-user:  AID_GPS
-group: AID_GPS
-caps: NET_ADMIN
-
 [vendor/bin/xtwifi-client]
 mode: 0755
 user:  AID_GPS
 group: AID_GPS
-caps: 0
+caps: NET_BIND_SERVICE BLOCK_SUSPEND WAKE_ALARM
 
 [vendor/bin/sensors.qti]
 mode: 0755
@@ -317,4 +311,16 @@ caps: 0
 mode: 0771
 user: AID_MEDIA
 group: AID_MEDIA
+caps: 0
+
+[soccp_firmware/]
+mode: 0771
+user: AID_ROOT
+group: AID_SYSTEM
+caps: 0
+
+[dcp_firmware/]
+mode: 0771
+user: AID_ROOT
+group: AID_SYSTEM
 caps: 0
