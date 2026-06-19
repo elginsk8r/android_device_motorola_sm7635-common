@@ -385,7 +385,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     device/motorola/sm7635-common/vintf/device_framework_matrix.xml \
     hardware/motorola/vintf/device_framework_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
-DEVICE_FRAMEWORK_MANIFEST_FILE += device/motorola/sm7635-common/vintf/framework_manifest.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
 DEVICE_MANIFEST_FILE += \
     device/motorola/sm7635-common/vintf/manifest.xml \
