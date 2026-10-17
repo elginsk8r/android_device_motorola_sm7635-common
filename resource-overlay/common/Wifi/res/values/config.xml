@@ -20,7 +20,7 @@
     <bool name="config_wifi_background_scan_support">true</bool>
 
     <!-- Integer indicating maximum hardware supported client number of soft ap -->
-    <integer name="config_wifiHardwareSoftapMaxClientCount">32</integer>
+    <integer name="config_wifiHardwareSoftapMaxClientCount">10</integer>
 
     <!-- Boolean indicating that only configurations that have the same pre-shared key will be linked -->
     <bool name="config_wifi_only_link_same_credential_configurations">false</bool>
