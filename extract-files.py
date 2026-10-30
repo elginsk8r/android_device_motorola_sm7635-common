@@ -70,7 +70,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio|dolby_audio).*\n', ''),
     ('vendor/bin/hw/motorola.hardware.sensorext-service', 'vendor/lib64/libdpps.so', 'vendor/lib64/libpowercore.so',
         'vendor/lib64/libsnapdragoncolor-manager.so', 'vendor/lib64/libvideooptfeature.so'): blob_fixup()
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     ('vendor/lib64/libcapiv2uvvendor.so', 'vendor/lib64/liblistensoundmodel2vendor.so', 'vendor/lib64/libVoiceSdk.so'): blob_fixup()
         .replace_needed('libtensorflowlite_c.so', 'libtensorflowlite_c_vendor.so'),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
