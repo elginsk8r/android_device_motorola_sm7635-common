@@ -28,6 +28,13 @@ masterclear.allow_retain_esim_profiles_after_fdr=true
 # IMS
 ro.qcom.ims.use_moto_vt_ext=true
 
+# ZRAM
+mmd.zram.enabled=true
+mmd.zram.size=100%
+mmd.zram.comp_algorithm=lzo-rle
+mm.zram.maintenance.first_delay_seconds=86400
+mm.zram.maintenance.periodic_delay_seconds=86400
+
 # Media
 media.stagefright.audio.deep=false
 

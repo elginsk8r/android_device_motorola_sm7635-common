@@ -11,12 +11,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "fstab.qcom.zram",
-    src: "fstab.qcom.zram",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "init.mmi.charge_only.rc",
     src: "init.mmi.charge_only.rc",
     sub_dir: "init/hw",
