@@ -1,2 +1,5 @@
 # Fingerprint
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.moto_sm7635_fod u:object_r:hal_fingerprint_default_exec:s0
+
+# Vibrator
+/vendor/bin/hw/android\.hardware\.vibrator-service\.moto-tiktap u:object_r:hal_vibrator_default_exec:s0
