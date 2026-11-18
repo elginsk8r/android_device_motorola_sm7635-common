@@ -1,0 +1,2 @@
+# Vibrator
+genfscon proc /tiktap_buf u:object_r:proc_tiktap_buf:s0
