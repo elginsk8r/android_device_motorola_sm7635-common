@@ -25,8 +25,9 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 #
-# Changes from Qualcomm Innovation Center are provided under the following license:
-# Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted (subject to the limitations in the
@@ -59,10 +60,14 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
+#Import rc file
+import /vendor/etc/ueventd.qcom.userdebug.rc
+
+
 # Firmware directory Path
 # Below macro will be read by uevent and path will
 # be added to search path for firmware loading
-firmware_directories /vendor/firmware_mnt/image/
+firmware_directories /vendor/firmware_mnt/image/ /vendor/soccp_firmware/image/ /vendor/dcp_firmware/image/
 
 subsystem dma_heap
     devname uevent_devpath
@@ -112,6 +117,9 @@ subsystem mem_buf_vm
 #permissions for UFS RPMB BSG device node
 /dev/0:0:0:49476          0600   system     system
 
+#permissions for eMMC RPMB device node
+/dev/mmcblk0rpmb          0600   system     system
+
 #permissions for GPT listener on LUN4
 /dev/0:0:0:4              0600   system     root
 
@@ -123,7 +131,6 @@ subsystem mem_buf_vm
 /dev/smd3                 0660   bluetooth  bluetooth
 /dev/btpower              0660   bluetooth  system
 /dev/btfmslim             0660   bluetooth  system
-/dev/btfmswr              0660   bluetooth  system
 /dev/bt_cp_ctrl           0660   bluetooth  system
 /dev/btfmcodec_dev        0660   bluetooth  system
 
@@ -184,13 +191,10 @@ subsystem mem_buf_vm
 /dev/mhi_*_pipe_32        0640   radio      radio
 /dev/at_usb0              0640   radio      radio
 /dev/at_mdm0              0640   radio      radio
-/dev/ims_dc_sub1          0640   radio      radio
-/dev/ims_dc_sub2          0640   radio      radio
 /dev/video*               0660   system     camera
 /dev/cvp*                 0660   system     camera
 /dev/media*               0660   system     camera
 /dev/v4l-subdev*          0660   system     camera
-/dev/hdmi_bdg_irq_handler 0660   system     camera
 /dev/qseecom              0660   system     drmrpc
 /dev/qce                  0660   system     drmrpc
 /dev/smcinvoke            0660   system     drmrpc
@@ -263,7 +267,6 @@ subsystem mem_buf_vm
 /sys/devices/platform/soc/1c00000.qcom,pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/wlan*/queues/rx-* rps_cpus      0660   system     system
 /dev/spidev0.0            0660   system     audio
 /dev/i2c-7                0660   system     audio
-/dev/msm_lsm_cdev         0660   system     audio
 /dev/msm_camera/*         0660   system     camera
 /dev/gemini/              0660   system     camera
 /dev/mercury0             0660   system     camera
@@ -329,6 +332,22 @@ subsystem mem_buf_vm
 /dev/tsc_mux0             0660   media       media
 /dev/tsc_ci0              0660   media       media
 
+# Goodix fingerprint device
+/dev/goodix_fp            0660   system     system
+
+# Change permission for FPC fingerprint
+/sys/class/fingerprint/fpc1020 nav        0440     system    system
+/sys/class/fingerprint/fpc1020 irq        0440     system    system
+/sys/class/fingerprint/fpc1020 irq_cnt    0440     system    system
+/sys/class/fingerprint/fpc1020 dev_enable 0220     system    system
+/sys/class/fingerprint/fpc1020 vendor     0444     system    system
+/sys/class/fingerprint/fpc1020 hw_reset   0220     system    system
+
+/sys/devices/platform/soc/soc\:fpc_fpc1020 irq          0440     system    system
+/sys/devices/platform/soc/soc\:fpc_fpc1020 irq_cnt      0440     system    system
+/sys/devices/platform/soc/soc\:fpc_fpc1020 dev_enable   0220     system    system
+/sys/devices/platform/soc/soc\:fpc_fpc1020 hw_reset     0220     system    system
+
 # sensors
 /dev/sensors              0660   system     system
 /sys/devices/i2c-12/12-*  pollrate_ms 0664 system system
@@ -385,6 +404,14 @@ subsystem mem_buf_vm
 /sys/devices/soc/600000.qcom,pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/wlan0/queues/rx-* rps_cpus 0660 system system
 /sys/devices/soc/600000.qcom,pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/p2p0/queues/rx-* rps_cpus 0660 system system
 
+# wigig
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/fst_link_loss 0660 wifi wifi
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/thermal_throttling 0660 system system
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/snr_thresh 0660 wifi wifi
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/net/wigig0/queues/rx-0/rps_cpus 0660 system system
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/net/wigig0/gro_flush_timeout 0660 system system
+/sys/devices/virtual/net/bond0 queues/rx-0/rps_cpus 0660 system system
+
 #nfc permissions
 /dev/nfc-nci              0660    nfc         nfc
 /dev/nq-nci               0660    nfc         nfc
@@ -393,12 +420,7 @@ subsystem mem_buf_vm
 
 # eSE permissions
 /dev/st54spi_gpio         0660   system     system
-
-# UWB permissions
-/dev/uci                  0660    uwb         uwb
-
-# eSE permissions
-/dev/st54spi_gpio         0660   system     system
+/dev/stsafe320_gpio       0660   system     system
 
 # UIO devices
 /dev/uio0                 0660   system     system
@@ -422,16 +444,6 @@ subsystem mem_buf_vm
 /sys/class/fts/touch_aoi aoi_set 0660 root system
 /sys/class/fts/touch_aoi power_set 0660 root system
 
-/sys/class/fingerprint/fpc1020 nav        0440     system    system
-/sys/class/fingerprint/fpc1020 irq        0440     system    system
-/sys/class/fingerprint/fpc1020 irq_cnt    0440     system    system
-/sys/class/fingerprint/fpc1020 dev_enable 0220     system    system
-/sys/class/fingerprint/fpc1020 vendor     0444     system    system
-
-/sys/devices/platform/soc/soc\:fpc_fpc1020 irq          0440     system    system
-/sys/devices/platform/soc/soc\:fpc_fpc1020 irq_cnt      0440     system    system
-/sys/devices/platform/soc/soc\:fpc_fpc1020 dev_enable   0220     system    system
-
 #ImproveTouch device
 /dev/hbtp_input           0660   system     system
 /dev/hbtp_vm              0660   system     system
@@ -450,12 +462,11 @@ subsystem mem_buf_vm
 /dev/block/platform/soc/7c4000.sdhci/by-name/frp        0600   system     system
 /dev/block/platform/soc/4744000.sdhci/by-name/frp       0600   system     system
 /dev/block/platform/soc/4804000.ufshc/by-name/frp       0600   system     system
-/dev/block/platform/soc/7c4000.sdhci/by-name/rawdump    0660   root       system
-/dev/block/platform/soc/1d84000.ufshc/by-name/rawdump   0660   root       system
-/dev/block/platform/soc/4804000.ufshc/by-name/rawdump   0600   root       system
+/dev/block/platform/soc/b24000.sdhci/by-name/frp        0600   system     system
 
 # This is temporary while using SD card for initial bring-up
 /dev/block/platform/soc/8804000.sdhci/by-name/frp       0600   system     system
+/dev/block/platform/soc/8844000.sdhci/by-name/frp       0600   system     system
 
 # Add device block for MISC
 /dev/block/platform/soc/7464900.sdhci/by-name/misc      0660   root       system
@@ -490,15 +501,8 @@ subsystem mem_buf_vm
 /sys/class/leds/blue     repeat       0640    system    system
 /sys/class/leds/blue     hw_pattern   0640    system    system
 
-#Haptics class devices
-/sys/class/qcom-haptics    visense_enabled     0400    system    system
-/sys/class/qcom-haptics    primitive_duration  0600    system    system
-
 # NPU device
 /dev/msm_npu             0644   system     system
-
-# Motorola: Add for HIDRAW to access the glass usb device
-/dev/hidraw*             0660    uhid       uhid
 
 # USB role switch
 /sys/class/dual_role_usb/*	data_role	0660	system	system
@@ -523,7 +527,9 @@ subsystem mem_buf_vm
 /sys/bus/usb/devices/usb*   authorized                 0660  system  usb
 
 #USB mode setting
+/sys/bus/platform/devices/a400000.ssusb    mode        0660  system  usb
 /sys/bus/platform/devices/a600000.ssusb    mode        0660  system  usb
+/sys/bus/platform/devices/4e00000.ssusb    mode        0660  system  usb
 
 #Memory Offline
 /sys/devices/system/memory/memory* state    0660 system system
@@ -562,8 +568,10 @@ subsystem mem_buf_vm
 /sys/class/graphics/fb0     modes                    0664    system  graphics
 /sys/class/graphics/fb0     mode                     0664    system  graphics
 /sys/class/graphics/fb0     msm_cmd_autorefresh_en   0664    system  graphics
+*/
 
 /sys/devices/platform/soc/ae00000.qcom,mdss_mdp power/control 0664 system graphics
+/sys/devices/platform/soc/9800000.qcom,mdss_mdp power/control 0664 system graphics
 
 #asm330 sensor
 #common sensors files
@@ -629,28 +637,15 @@ subsystem mem_buf_vm
 # devcoredump data attributes
 /sys/class/devcoredump/devcd*                           data                            0600    system  system
 
-# hdmi cec hal
-/dev/cec*                                            0660    system  system
-/sys/devices/platform/soc/984000.i2c/i2c-0/0-002b    get_hpd_stat    0660   system   system
-
 #Virtualization Attributes
 /dev/gunyah                 0666   root     root
 
 # Q2SPI UWB device
 /dev/q2spiuwb    0660    uwb    uwb
 
-# RemoteProc state
-/sys/class/remoteproc/remoteproc*   state    0660    root  system
+# SPI UWB device
+/dev/spiuwb    0660    uwb    uwb
 
-# IPA Events
-/dev/ipa_events         0660   radio      radio
+#power_state device node
+/dev/power_state           0660   system      system
 
-# Additional sensors
-/sys/class/touchscreen/*    double_tap_enabled                                                0664    system  system
-/sys/class/touchscreen/*    double_tap_pressed                                                0664    system  system
-/sys/class/touchscreen/*    udfps_enabled                                                     0664    system  system
-/sys/class/touchscreen/*    udfps_pressed                                                     0664    system  system
-/sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    double_tap_enabled    0664    system  system
-/sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    double_tap_pressed    0664    system  system
-/sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    udfps_enabled         0664    system  system
-/sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    udfps_pressed         0664    system  system

@@ -135,6 +135,7 @@ PRODUCT_PACKAGES += \
     init.qcom.recovery.rc \
     init.system.qcom.rc \
     init.target.rc \
+    ueventd-odm.rc \
     ueventd.qcom.rc \
     init.class_main.sh \
     init.mmi.bootanim.sh \
