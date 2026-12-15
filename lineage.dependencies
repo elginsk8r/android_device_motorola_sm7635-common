@@ -1,15 +1,15 @@
 [
   {
-    "repository": "android_kernel_motorola_sm8550",
-    "target_path": "kernel/motorola/sm8550"
+    "repository": "android_kernel_motorola_sm7635",
+    "target_path": "kernel/motorola/sm7635"
   },
   {
-    "repository": "android_kernel_motorola_sm8550-modules",
-    "target_path": "kernel/motorola/sm8550-modules"
+    "repository": "android_kernel_motorola_sm7635-modules",
+    "target_path": "kernel/motorola/sm7635-modules"
   },
   {
-    "repository": "android_kernel_motorola_sm8550-devicetrees",
-    "target_path": "kernel/motorola/sm8550-devicetrees"
+    "repository": "android_kernel_motorola_sm7635-devicetrees",
+    "target_path": "kernel/motorola/sm7635-devicetrees"
   },
   {
     "repository": "android_hardware_motorola",

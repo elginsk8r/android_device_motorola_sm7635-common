@@ -18,8 +18,8 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/motorola/sm8550-common',
-    'hardware/qcom-caf/sm8550',
+    'device/motorola/sm7635-common',
+    'hardware/qcom-caf/sm8650',
     'hardware/qcom-caf/wlan',
     'hardware/motorola',
     'vendor/qcom/opensource/commonsys-intf/display',
@@ -84,7 +84,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'sm8550-common',
+    'sm7635-common',
     'motorola',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
