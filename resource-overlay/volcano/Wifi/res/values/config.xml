@@ -24,28 +24,6 @@
     <!-- Wifi driver supports IEEE80211AX single user beamformee for softap -->
     <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
 
-    <!-- Wifi driver supports IEEE80211AX multiple user beamformer for softap -->
-    <bool name="config_wifiSoftapHeMuBeamformerSupported">true</bool>
-
-    <!-- Wifi driver supports IEEE80211AX TWT (Target Wake Time) for softap -->
-    <bool name="config_wifiSoftapHeTwtSupported">true</bool>
-
-    <!-- Indicates that bridged AP mode is supported on this device provided that
-     the device interface combination allows for it -->
-    <bool name="config_wifiBridgedSoftApSupported">true</bool>
-
-    <!-- Indicates that STA + bridged AP concurrency mode is supported on this device provided
-     that the device interface combination allows for it-->
-    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
-
-    <!-- Enable Make-Before-Break Wifi network switching.
-         Note: this is conditional on the device supporting dual concurrent STAs. -->
-    <bool name="config_wifiMultiStaNetworkSwitchingMakeBeforeBreakEnabled">true</bool>
-
-    <!-- Enable concurrent peer to peer + internet connectivity
-         Note: this is conditional on the device supporting dual concurrent STAs. -->
-    <bool name="config_wifiMultiStaLocalOnlyConcurrencyEnabled">true</bool>
-
     <!-- A boolean indicate if device supports ser channel on the Aware data-path setup. If the
     value is false, channel setting on the data-path request will be ignored.
     -->
