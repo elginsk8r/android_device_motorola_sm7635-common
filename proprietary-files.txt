@@ -57,31 +57,31 @@ vendor/lib64/soundfx/libasphere.so
 vendor/lib64/soundfx/libquasar.so
 vendor/lib64/soundfx/libshoebox.so
 
-# Bluetooth
-vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti
-vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc
-vendor/etc/vintf/manifest/bttpi-saidl.xml
-vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
-vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so
-vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.1-impl.so
-vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so
-vendor/lib64/hw/vendor.qti.hardware.btconfigstore@2.0-impl.so
-vendor/lib64/hw/vendor.qti.hardware.bttpi-impl.so
-vendor/lib64/libbtnv.so
-vendor/lib64/libsoc_helper.so
-vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so
-vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
-vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
+# Bluetooth - from FP6.QREL.17.43.0
+vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti|2a4af348bb6ee697e8901fa3069eaad090cb1333
+vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc|1c21046d978a615ca1be88a22d4a5bc18c6fe926
+vendor/etc/vintf/manifest/bttpi-saidl.xml|ad259fe0df23b5754bc7a7d42c376dfc62bf97d4
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so|746753395485939bfbe1a7e39f00f0ae7b937d8e
+vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so|d21e234824c1b5cc12c6026bbd1ecc25289889c2
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.1-impl.so|3bc211b62d3b0ec328b7443fa37d7b094d2c8cef
+vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so|1cf60c71e487afc8320356a302203a40464df75e
+vendor/lib64/hw/vendor.qti.hardware.btconfigstore@2.0-impl.so|f30a4211b29437d3bef5cfb88a731b4cb155f341
+vendor/lib64/hw/vendor.qti.hardware.bttpi-impl.so|a83ba04244b4acd35cb74cd75062957c17bf4782
+vendor/lib64/libbtnv.so|bc8c88877a86509399c698f45cf240ebf63708c0
+vendor/lib64/libsoc_helper.so|3bbbf6be08a8ac3dd2c7ab87db6fbe6100ad99fe
+vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so|9a4de0cc40b3f346fd89deeaf2efa5d8422b0f82
+vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so|0b9bcefd6b810358ce54159fb3532e5495c0fc12
+vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so|7fad73ecd8f1b41daca0b90ac8c0a880d4b59755
 
-# Bluetooth (A2DP)
-vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so
-vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so
-vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so
-vendor/lib64/btaudio_offload_if.so
-vendor/lib64/libbluetooth_audio_session_aidl_qti.so
-vendor/lib64/libbluetooth_audio_session_qti.so
-vendor/lib64/libbluetooth_audio_session_qti_2_1.so
-vendor/lib64/libbt-hidlclient.so
+# Bluetooth (A2DP) - from FP6.QREL.17.43.0
+vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so|b6e1d7c1a211a1c84bb1408399c807b692ae8424
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|d4a1225a95b8d7aade5c0130c6ee5716fcb499fb
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so|9357f69796ec416b6713a2da61ed4176fbe41801
+vendor/lib64/btaudio_offload_if.so|337802a1cf70ea8dcc409d7927b3fb36e832a7f0
+vendor/lib64/libbluetooth_audio_session_aidl_qti.so|876f3a3492c9865e2d019ab94b8509dcc0350270
+vendor/lib64/libbluetooth_audio_session_qti.so|c866dbe25be34105fa672530acbf19654f276981
+vendor/lib64/libbluetooth_audio_session_qti_2_1.so|2dd9150278e492353aba10c79a64b59af80b04b0
+vendor/lib64/libbt-hidlclient.so|0973741c18dbd3a94a281f1d34e3ae707898d428
 
 # CACert
 vendor/app/CACertService/CACertService.apk
